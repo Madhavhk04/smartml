@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-glass-100: rgba(255, 255, 255, 0.1);
+  --color-glass-200: rgba(255, 255, 255, 0.2);
+  --color-glass-300: rgba(255, 255, 255, 0.3);
+  --color-glass-400: rgba(255, 255, 255, 0.4);
+
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 transition-all duration-300 cursor-pointer hover:bg-white/15 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .glass-button {
+    @apply bg-gradient-to-br from-white/10 to-transparent backdrop-blur-md border border-white/20 shadow-lg transition-all duration-300 hover:bg-white/20 hover:-translate-y-px;
+  }
+}
